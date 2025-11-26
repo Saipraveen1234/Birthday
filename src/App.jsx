@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Balloon from './components/Balloon';
 import ScratchModal from './components/ScratchModal';
 import Celebration from './components/Celebration';
+import Countdown from './components/Countdown';
 import './App.css';
 
 // Generate 24 local images
@@ -49,6 +50,7 @@ const HEART_EMOJIS = [
 import PhotoModal from './components/PhotoModal';
 
 function App() {
+  const [showCountdown, setShowCountdown] = useState(true);
   const [showEntry, setShowEntry] = useState(true);
   const [entryStickers] = useState(() => {
     const shuffled = [...STICKER_EMOJIS].sort(() => 0.5 - Math.random());
@@ -136,6 +138,10 @@ function App() {
     }
   }, [completedBalloons]);
 
+  if (showCountdown) {
+    return <Countdown onComplete={() => setShowCountdown(false)} />;
+  }
+
   if (showEntry) {
     return (
       <div className="entry-page">
@@ -206,7 +212,7 @@ function App() {
           Photos revealed: {completedBalloons.size} / 24
         </div>
 
-        {/* Debug Button - Remove before production if desired
+        Debug Button - Remove before production if desired
         <button
           onClick={() => setShowCelebration(true)}
           style={{
@@ -223,7 +229,7 @@ function App() {
           }}
         >
           Test Celebration
-        </button> */}
+        </button>
       </header>
 
       {/* Balloon Grid */}
