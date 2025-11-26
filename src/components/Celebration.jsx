@@ -1,10 +1,48 @@
 import React, { useState } from 'react';
+
 import ReactConfetti from 'react-confetti';
+import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 import Cake from './Cake';
 
 const Celebration = ({ width, height, images, onPhotoClick }) => {
     const [candleBlown, setCandleBlown] = useState(false);
+    const [showConfetti, setShowConfetti] = useState(false);
+
+    React.useEffect(() => {
+        if (candleBlown) {
+            setShowConfetti(true);
+
+            // Firecrackers / Fireworks effect
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3000 };
+
+            const randomInRange = (min, max) => Math.random() * (max - min) + min;
+
+            const interval = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // Fire from left and right
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+
+            const timer = setTimeout(() => {
+                setShowConfetti(false);
+            }, 5000);
+
+            return () => {
+                clearTimeout(timer);
+                clearInterval(interval);
+            };
+        }
+    }, [candleBlown]);
     // Heart-shaped layout: rows with 4, 6, 6, 6, 2 (total 24)
     const layout = [4, 6, 6, 6, 2];
     const rows = [];
@@ -39,7 +77,7 @@ const Celebration = ({ width, height, images, onPhotoClick }) => {
                 width={width}
                 height={height}
                 numberOfPieces={candleBlown ? 1000 : 200}
-                recycle={candleBlown}
+                recycle={showConfetti}
                 gravity={candleBlown ? 0.2 : 0.1}
             />
 

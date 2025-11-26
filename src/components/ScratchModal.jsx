@@ -50,6 +50,22 @@ const ScratchModal = ({ isOpen, onClose, onComplete, imageSrc, wish, id }) => {
         }
     }, [isOpen]);
 
+    // Lock body scroll when modal is open
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+            // Prevent touch move on body to stop overscroll behavior on mobile
+            const preventDefault = (e) => e.preventDefault();
+            document.body.addEventListener('touchmove', preventDefault, { passive: false });
+            return () => {
+                document.body.style.overflow = 'unset';
+                document.body.removeEventListener('touchmove', preventDefault);
+            };
+        } else {
+            document.body.style.overflow = 'unset';
+        }
+    }, [isOpen]);
+
     const getMousePos = (e) => {
         const canvas = canvasRef.current;
         const rect = canvas.getBoundingClientRect();
@@ -62,6 +78,9 @@ const ScratchModal = ({ isOpen, onClose, onComplete, imageSrc, wish, id }) => {
     };
 
     const scratch = (e) => {
+        // Prevent default to stop scrolling
+        if (e.cancelable) e.preventDefault();
+
         if (!isScratching || isRevealed) return;
 
         const canvas = canvasRef.current;
@@ -99,8 +118,14 @@ const ScratchModal = ({ isOpen, onClose, onComplete, imageSrc, wish, id }) => {
         }
     };
 
-    const handleMouseDown = () => setIsScratching(true);
-    const handleMouseUp = () => setIsScratching(false);
+    const handleMouseDown = (e) => {
+        if (e.cancelable) e.preventDefault();
+        setIsScratching(true);
+    };
+    const handleMouseUp = (e) => {
+        if (e.cancelable) e.preventDefault();
+        setIsScratching(false);
+    };
 
     return (
         <AnimatePresence>

@@ -205,6 +205,25 @@ function App() {
         }}>
           Photos revealed: {completedBalloons.size} / 24
         </div>
+
+        {/* Debug Button - Remove before production if desired
+        <button
+          onClick={() => setShowCelebration(true)}
+          style={{
+            position: 'absolute',
+            top: '10px',
+            right: '10px',
+            fontSize: '0.8rem',
+            padding: '5px 10px',
+            background: 'rgba(255,255,255,0.5)',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer',
+            opacity: 0.5
+          }}
+        >
+          Test Celebration
+        </button> */}
       </header>
 
       {/* Balloon Grid */}
